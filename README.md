@@ -46,3 +46,32 @@ The bot analyzes the "Signal" ticker (e.g., QQQ) using three indicators:
 git clone [https://github.com/YOUR_USERNAME/tqqq-trading-bot.git](https://github.com/YOUR_USERNAME/tqqq-trading-bot.git)
 cd tqqq-trading-bot
 pip3 install -r requirements.txt
+```
+## AWS Lambda Deployment (Production)
+Create Function: Go to AWS Lambda -> Create Function -> Python 3.10.
+
+Add Layers: You must add the following layers to your function:
+
+- AWS SDK for Pandas (Pre-built AWS Layer).
+- Custom Layer: A zip containing alpaca-trade-api and ta (See requirements.txt).
+
+Environment Variables: Go to Configuration -> Environment variables and add:
+```
+APCA_API_KEY_ID: Your Alpaca Key
+APCA_API_SECRET_KEY: Your Alpaca Secret
+APCA_API_BASE_URL: https://paper-api.alpaca.markets (for testing) or https://api.alpaca.markets (live).
+```
+Paste Code: Copy the content of lambda_function.py into the editor.
+
+Schedule: Set up an Amazon EventBridge Scheduler to trigger the Lambda Mon-Fri at 3:40 PM EST (20 mins before market close).
+
+⚠️ Disclaimer
+I AM NOT A FINANCIAL ADVISOR. This software is for educational purposes only. Do not trade with money you cannot afford to lose.
+
+Leverage Risk: TQQQ/SPXL can drop 20-30% in a single day.
+
+Volatility Decay: Holding leveraged ETFs in choppy markets will erode capital.
+
+Algorithmic Risk: Bugs, API outages, or cloud failures can result in missed trades or unintended losses.
+
+ALWAYS run this on a Paper Trading account for at least 3 months before risking real capital.
