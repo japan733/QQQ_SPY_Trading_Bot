@@ -65,7 +65,7 @@ Paste Code: Copy the content of lambda_function.py into the editor.
 
 Schedule: Set up an Amazon EventBridge Scheduler to trigger the Lambda Mon-Fri at 3:40 PM EST (20 mins before market close).
 
-⚠️ Disclaimer
+## ⚠️ Disclaimer
 I AM NOT A FINANCIAL ADVISOR. This software is for educational purposes only. Do not trade with money you cannot afford to lose.
 
 Leverage Risk: TQQQ/SPXL can drop 20-30% in a single day.
