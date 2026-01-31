@@ -52,8 +52,8 @@ Create Function: Go to AWS Lambda -> Create Function -> Python 3.10.
 
 Add Layers: You must add the following layers to your function:
 
-- AWS SDK for Pandas (Pre-built AWS Layer).
-- Custom Layer: A zip containing alpaca-trade-api and ta (See requirements.txt).
+- `AWSSDKPandas-Python310` - AWS SDK for Pandas (Pre-built AWS Layer).
+- `AlpacaSlimLayer` - Custom Layer: A zip containing alpaca-trade-api and ta (See requirements.txt). `arn:aws:lambda:us-east-1:728483114992:layer:AlpacaSlimLayer:2`
 
 Environment Variables: Go to Configuration -> Environment variables and add:
 ```
