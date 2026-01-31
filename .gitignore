@@ -1,0 +1,13 @@
+# Python specifics
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# AWS Lambda Zips
+*.zip
+python_layer/
+
+# IDE settings
+.vscode/
+.idea/
